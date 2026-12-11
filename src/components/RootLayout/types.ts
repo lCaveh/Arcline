@@ -5,7 +5,7 @@ export interface RootLayoutProps {
 }
 
 export const siteMetadata: Metadata = {
-  metadataBase: new URL("https://arclinebuild.com"),
+  metadataBase: new URL("https://lcaveh.github.io/Arcline"),
   title: {
     default: "Arcline Build | Professional Web Design & Development Studio",
     template: "%s | Arcline Build",
@@ -43,7 +43,7 @@ export const siteMetadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_CA",
-    url: "https://arclinebuild.com",
+    url: "https://lcaveh.github.io/Arcline",
     siteName: "Arcline Build",
     title: "Arcline Build | Professional Web Design & Development Studio",
     description:
@@ -65,6 +65,6 @@ export const siteMetadata: Metadata = {
     images: ["/og-image.png"],
   },
   alternates: {
-    canonical: "https://arclinebuild.com",
+    canonical: "https://lcaveh.github.io/Arcline",
   },
 };
