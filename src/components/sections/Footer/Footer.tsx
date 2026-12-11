@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { Logo } from "@/components/common/Logo/Logo";
+import { footerGroups } from "./types";
+
+export const Footer = () => (
+  <footer className="py-16 px-6 border-t border-border/60">
+    <div className="mx-auto max-w-6xl">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+        <div className="col-span-2 md:col-span-1">
+          <Link href="/" aria-label="Arcline Build home">
+            <Logo className="h-16 w-auto" />
+          </Link>
+          <p className="text-sm text-muted mt-3 leading-relaxed max-w-xs">
+            Web development studio. Clean code, sharp design, real results.
+          </p>
+        </div>
+
+        {footerGroups.map((group) => (
+          <div key={group.title}>
+            <p className="text-sm font-medium mb-4">{group.title}</p>
+            <ul className="space-y-3">
+              {group.links.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted transition-colors duration-200 hover:text-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-16 pt-8 border-t border-border/60 text-sm text-muted">
+        &copy; 2026 Arcline Build. All rights reserved.
+      </div>
+    </div>
+  </footer>
+);
