@@ -5,6 +5,6 @@ export const homeMetadata: Metadata = {
   description:
     "Arcline Build is a professional web design and development studio offering custom websites, e-commerce, SEO, branding, and ongoing support. Boxing Day Sale — up to 25% off. Based in Canada.",
   alternates: {
-    canonical: "https://arclinebuild.com",
+    canonical: "https://lcaveh.github.io/Arcline",
   },
 };
