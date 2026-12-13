@@ -26,7 +26,7 @@ export const Navbar = () => {
             </Link>
           ))}
           <Link
-            href="#contact"
+            href="/#contact"
             className="bg-foreground text-background text-sm px-5 py-2.5 rounded-lg transition-all duration-200 hover:bg-accent"
           >
             Book a call
@@ -70,7 +70,7 @@ export const Navbar = () => {
               </Link>
             ))}
             <Link
-              href="#contact"
+              href="/#contact"
               onClick={() => setMobileOpen(false)}
               className="bg-foreground text-background text-sm px-5 py-2.5 rounded-lg text-center transition-all duration-200 hover:bg-accent"
             >

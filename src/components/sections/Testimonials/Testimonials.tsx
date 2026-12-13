@@ -20,7 +20,6 @@ export const Testimonials = () => (
               </p>
               <footer className="mt-6 pt-6 border-t border-border/60">
                 <p className="text-sm font-medium">{t.name}</p>
-                <p className="text-xs text-muted mt-0.5">{t.role}</p>
               </footer>
             </blockquote>
           </AnimateOnScroll>
