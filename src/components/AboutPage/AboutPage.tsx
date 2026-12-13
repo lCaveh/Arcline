@@ -3,7 +3,7 @@ import { AnimateOnScroll } from "@/components/common/AnimateOnScroll/AnimateOnSc
 import { ContactIcons } from "@/components/common/ContactIcons/ContactIcons";
 import { Footer } from "@/components/sections/Footer/Footer";
 
-const basePath = "/Arcline";
+const basePath = "";
 
 const services = [
   {

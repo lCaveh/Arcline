@@ -2,7 +2,7 @@ import Image from "next/image";
 import { AnimateOnScroll } from "@/components/common/AnimateOnScroll/AnimateOnScroll";
 import { projects } from "./types";
 
-const basePath = "/Arcline";
+const basePath = "";
 
 export const Portfolio = () => (
   <section id="work" className="py-28 px-6 bg-surface-alt">

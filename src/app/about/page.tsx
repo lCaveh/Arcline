@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Arcline Build is a software development team of former Microsoft and Amazon engineers. 10+ years building websites, apps, and cloud systems for businesses across Canada.",
   alternates: {
-    canonical: "https://lcaveh.github.io/Arcline/about",
+    canonical: "https://arclinebuild.ca/about",
   },
 };
 

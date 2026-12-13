@@ -2,8 +2,8 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: "Arcline Build",
-  url: "https://lcaveh.github.io/Arcline",
-  logo: "https://lcaveh.github.io/Arcline/og-image.png",
+  url: "https://arclinebuild.ca",
+  logo: "https://arclinebuild.ca/og-image.png",
   description:
     "Professional web design and development studio. Custom websites, e-commerce stores, SEO, branding, and ongoing support.",
   telephone: "+1-437-661-1916",
@@ -61,10 +61,10 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Arcline Build",
-  url: "https://lcaveh.github.io/Arcline",
+  url: "https://arclinebuild.ca",
   potentialAction: {
     "@type": "SearchAction",
-    target: "https://lcaveh.github.io/Arcline/?q={search_term_string}",
+    target: "https://arclinebuild.ca/?q={search_term_string}",
     "query-input": "required name=search_term_string",
   },
 };
