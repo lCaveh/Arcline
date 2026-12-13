@@ -1,4 +1,5 @@
 import { AnimateOnScroll } from "@/components/common/AnimateOnScroll/AnimateOnScroll";
+import { ContactIcons } from "@/components/common/ContactIcons/ContactIcons";
 import { contactFields, projectTypes } from "./types";
 
 export const Contact = () => (
@@ -12,6 +13,7 @@ export const Contact = () => (
         <p className="text-muted text-sm leading-relaxed mt-4 max-w-md">
           Tell us about your project and we&apos;ll get back to you within one business day.
         </p>
+        <ContactIcons className="mt-4" />
       </AnimateOnScroll>
 
       <AnimateOnScroll delay={150}>

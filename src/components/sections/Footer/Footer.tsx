@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/common/Logo/Logo";
+import { ContactIcons } from "@/components/common/ContactIcons/ContactIcons";
 import { footerGroups } from "./types";
 
 export const Footer = () => (
@@ -13,6 +14,7 @@ export const Footer = () => (
           <p className="text-sm text-muted mt-3 leading-relaxed max-w-xs">
             Web development studio. Clean code, sharp design, real results.
           </p>
+          <ContactIcons className="mt-4" />
         </div>
 
         {footerGroups.map((group) => (

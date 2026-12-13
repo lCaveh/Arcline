@@ -6,6 +6,8 @@ const organizationSchema = {
   logo: "https://lcaveh.github.io/Arcline/og-image.png",
   description:
     "Professional web design and development studio. Custom websites, e-commerce stores, SEO, branding, and ongoing support.",
+  telephone: "+1-437-661-1916",
+  email: "salemiafsh@gmail.com",
   priceRange: "$$",
   areaServed: {
     "@type": "Country",
