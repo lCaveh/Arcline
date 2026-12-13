@@ -1,5 +1,6 @@
 import { Space_Grotesk, Inter } from "next/font/google";
 import { Navbar } from "@/components/common/Navbar/Navbar";
+import { ThemeProvider } from "@/components/common/ThemeProvider/ThemeProvider";
 import { JsonLd } from "@/components/common/JsonLd/JsonLd";
 import "@/app/globals.css";
 import { RootLayoutProps } from "./types";
@@ -18,17 +19,23 @@ const inter = Inter({
   display: "swap",
 });
 
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches);if(d)document.documentElement.classList.add("dark")}catch(e){}})()`;
+
 export const RootLayout = ({ children }: RootLayoutProps) => (
   <html
     lang="en"
     className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
+    suppressHydrationWarning
   >
     <head>
+      <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       <JsonLd />
     </head>
-    <body className="min-h-full flex flex-col bg-background text-foreground">
-      <Navbar />
-      <main className="flex-1">{children}</main>
+    <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
+      <ThemeProvider>
+        <Navbar />
+        <main className="flex-1">{children}</main>
+      </ThemeProvider>
     </body>
   </html>
 );
