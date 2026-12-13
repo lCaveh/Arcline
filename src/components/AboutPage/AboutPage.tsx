@@ -128,7 +128,7 @@ export const AboutPage = () => (
         <img
           src={`${basePath}/logo.svg`}
           alt=""
-          className="w-[50%] max-w-2xl opacity-[0.04]"
+          className="w-[50%] max-w-2xl opacity-[0.04] dark:invert"
         />
       </div>
 

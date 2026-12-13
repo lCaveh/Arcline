@@ -19,7 +19,7 @@ export const Pricing = () => (
       <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
         {tiers.map((tier, i) => (
           <AnimateOnScroll key={tier.name} delay={i * 100} className="h-full">
-            <div className="group relative flex flex-col p-8 rounded-2xl bg-surface border border-border/60 transition-all duration-300 hover:border-accent/40 hover:shadow-[0_4px_24px_rgba(242,101,34,0.08)] hover:-translate-y-1 h-full">
+            <div className="group relative flex flex-col p-8 rounded-2xl bg-surface border border-border transition-all duration-300 hover:border-accent hover:shadow-[0_4px_24px_rgba(242,101,34,0.08)] hover:-translate-y-1 h-full">
               <p className="font-heading text-sm font-semibold uppercase tracking-wide">
                 {tier.name}
               </p>
@@ -99,7 +99,7 @@ export const Pricing = () => (
 
       {/* Offer banner */}
       <AnimateOnScroll>
-        <div className="mt-14 rounded-2xl bg-surface-alt border border-border/60 p-8 text-center">
+        <div className="mt-14 rounded-2xl bg-surface-alt border border-border p-8 text-center">
           <p className="font-heading text-lg font-semibold uppercase tracking-wide text-accent">
             Limited-time Boxing Day offer
           </p>

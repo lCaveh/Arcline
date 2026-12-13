@@ -21,14 +21,11 @@ export const Hero = () => (
         </Link>
         <Link
           href="#work"
-          className="text-sm font-medium text-muted px-8 py-3.5 rounded-lg border border-border transition-all duration-300 hover:border-foreground hover:text-foreground"
+          className="text-sm font-medium text-muted px-8 py-3.5 rounded-lg border border-border transition-all duration-300 hover:border-accent hover:text-accent"
         >
           {heroContent.ctaSecondary}
         </Link>
       </div>
-    </div>
-    <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-fade-in [animation-delay:2.8s] opacity-0">
-      <div className="w-px h-12 bg-gradient-to-b from-border to-transparent" />
     </div>
   </section>
 );

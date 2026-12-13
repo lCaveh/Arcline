@@ -86,7 +86,7 @@ export const Services = () => {
                   if (el) cardRefs.current.set(cat.number, el);
                 }}
                 onClick={() => open(cat.number)}
-                className="group cursor-pointer p-6 rounded-2xl bg-surface border border-border/60 transition-all duration-300 hover:border-accent/40 hover:shadow-[0_4px_24px_rgba(242,101,34,0.08)] h-full"
+                className="group cursor-pointer p-6 rounded-2xl bg-surface border border-border transition-all duration-300 hover:border-accent hover:shadow-[0_4px_24px_rgba(242,101,34,0.08)] h-full"
               >
                 <div className="flex items-center gap-4">
                   <span className="shrink-0 flex items-center justify-center w-9 h-9 rounded-lg bg-accent/10 text-accent font-heading text-sm font-semibold transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
@@ -111,7 +111,7 @@ export const Services = () => {
 
       {expanded !== null && expandedCat && startRect && (
         <div
-          className="fixed z-50 bg-surface border border-border/60"
+          className="fixed z-50 bg-surface border border-border"
           style={getStyle()}
         >
           <div className="max-w-3xl mx-auto px-6 sm:px-12 py-10 sm:py-14">

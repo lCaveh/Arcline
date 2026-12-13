@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/common/Logo/Logo";
+import { ThemeToggle } from "@/components/common/ThemeToggle/ThemeToggle";
 import { navLinks } from "./types";
 
 export const Navbar = () => {
@@ -15,16 +16,17 @@ export const Navbar = () => {
           <Logo className="h-10 w-auto" />
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-muted transition-colors duration-200 hover:text-foreground"
+              className="text-sm text-muted transition-colors duration-200 hover:text-accent"
             >
               {link.label}
             </Link>
           ))}
+          <ThemeToggle />
           <Link
             href="/#contact"
             className="bg-foreground text-background text-sm px-5 py-2.5 rounded-lg transition-all duration-200 hover:bg-accent"
@@ -33,27 +35,30 @@ export const Navbar = () => {
           </Link>
         </div>
 
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden flex flex-col gap-1.5 p-2"
-          aria-label="Toggle menu"
-        >
-          <span
-            className={`block w-5 h-px bg-foreground transition-all duration-200 ${
-              mobileOpen ? "rotate-45 translate-y-[3.5px]" : ""
-            }`}
-          />
-          <span
-            className={`block w-5 h-px bg-foreground transition-opacity duration-200 ${
-              mobileOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`block w-5 h-px bg-foreground transition-all duration-200 ${
-              mobileOpen ? "-rotate-45 -translate-y-[3.5px]" : ""
-            }`}
-          />
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="flex flex-col gap-1.5 p-2"
+            aria-label="Toggle menu"
+          >
+            <span
+              className={`block w-5 h-px bg-foreground transition-all duration-200 ${
+                mobileOpen ? "rotate-45 translate-y-[3.5px]" : ""
+              }`}
+            />
+            <span
+              className={`block w-5 h-px bg-foreground transition-opacity duration-200 ${
+                mobileOpen ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`block w-5 h-px bg-foreground transition-all duration-200 ${
+                mobileOpen ? "-rotate-45 -translate-y-[3.5px]" : ""
+              }`}
+            />
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
@@ -64,7 +69,7 @@ export const Navbar = () => {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-sm text-muted transition-colors duration-200 hover:text-foreground"
+                className="text-sm text-muted transition-colors duration-200 hover:text-accent"
               >
                 {link.label}
               </Link>

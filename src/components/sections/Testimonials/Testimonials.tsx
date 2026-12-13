@@ -14,11 +14,11 @@ export const Testimonials = () => (
       <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
         {testimonials.map((t, i) => (
           <AnimateOnScroll key={t.name} delay={i * 100}>
-            <blockquote className="p-8 rounded-2xl bg-surface border border-border/60 h-full flex flex-col">
+            <blockquote className="p-8 rounded-2xl bg-surface border border-border transition-all duration-300 hover:border-accent h-full flex flex-col">
               <p className="text-sm leading-relaxed text-foreground/80 flex-1">
                 &ldquo;{t.quote}&rdquo;
               </p>
-              <footer className="mt-6 pt-6 border-t border-border/60">
+              <footer className="mt-6 pt-6 border-t border-border">
                 <p className="text-sm font-medium">{t.name}</p>
               </footer>
             </blockquote>

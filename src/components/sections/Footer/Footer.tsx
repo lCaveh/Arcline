@@ -4,7 +4,7 @@ import { ContactIcons } from "@/components/common/ContactIcons/ContactIcons";
 import { footerGroups } from "./types";
 
 export const Footer = () => (
-  <footer className="py-16 px-6 border-t border-border/60">
+  <footer className="py-16 px-6 border-t border-border">
     <div className="mx-auto max-w-6xl">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
         <div className="col-span-2 md:col-span-1">
@@ -36,7 +36,7 @@ export const Footer = () => (
         ))}
       </div>
 
-      <div className="mt-16 pt-8 border-t border-border/60 text-sm text-muted">
+      <div className="mt-16 pt-8 border-t border-border text-sm text-muted">
         &copy; 2026 Arcline Build. All rights reserved.
       </div>
     </div>
