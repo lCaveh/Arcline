@@ -1,3 +1,5 @@
+import { CONTACT } from "@/lib/contact";
+
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -6,8 +8,8 @@ const organizationSchema = {
   logo: "https://arclinebuild.ca/og-image.png",
   description:
     "Professional web design and development studio. Custom websites, e-commerce stores, SEO, branding, and ongoing support.",
-  telephone: "+1-437-661-1916",
-  email: "salemiafsh@gmail.com",
+  telephone: CONTACT.phoneFormatted,
+  email: CONTACT.email,
   priceRange: "$$",
   areaServed: {
     "@type": "Country",

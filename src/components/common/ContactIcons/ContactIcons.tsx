@@ -1,7 +1,9 @@
+import { CONTACT } from "@/lib/contact";
+
 export const ContactIcons = ({ className = "" }: { className?: string }) => (
   <div className={`flex items-center gap-3 ${className}`}>
     <a
-      href="tel:+14376611916"
+      href={CONTACT.phoneHref}
       aria-label="Call us"
       className="text-muted transition-colors duration-200 hover:text-accent"
     >
@@ -19,7 +21,7 @@ export const ContactIcons = ({ className = "" }: { className?: string }) => (
       </svg>
     </a>
     <a
-      href="mailto:salemiafsh@gmail.com"
+      href={CONTACT.emailHref}
       aria-label="Email us"
       className="text-muted transition-colors duration-200 hover:text-accent"
     >
