@@ -46,7 +46,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const stored = localStorage.getItem("theme") as Theme | null;
-    const initial = stored || "system";
+    const initial = stored || "light";
     setThemeState(initial);
     applyTheme(initial);
 
