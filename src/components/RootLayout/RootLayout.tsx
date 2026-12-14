@@ -1,6 +1,7 @@
 import { Space_Grotesk, Inter } from "next/font/google";
 import { Navbar } from "@/components/common/Navbar/Navbar";
 import { ThemeProvider } from "@/components/common/ThemeProvider/ThemeProvider";
+import { ChatWidget } from "@/components/common/ChatWidget/ChatWidget";
 import { JsonLd } from "@/components/common/JsonLd/JsonLd";
 import "@/app/globals.css";
 import { RootLayoutProps } from "./types";
@@ -19,7 +20,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches);if(d)document.documentElement.classList.add("dark")}catch(e){}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.classList.add("dark")}catch(e){}})()`;
 
 export const RootLayout = ({ children }: RootLayoutProps) => (
   <html
@@ -35,6 +36,7 @@ export const RootLayout = ({ children }: RootLayoutProps) => (
       <ThemeProvider>
         <Navbar />
         <main className="flex-1">{children}</main>
+        <ChatWidget />
       </ThemeProvider>
     </body>
   </html>
