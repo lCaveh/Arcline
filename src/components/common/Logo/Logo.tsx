@@ -22,6 +22,7 @@ export const Logo = ({ className = "" }: LogoProps) => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={`block ${className}`}
+    role="img"
     aria-label="Arcline Build"
   >
     <path d={arcPath} fill="none" stroke="var(--color-accent)" strokeWidth="14" />

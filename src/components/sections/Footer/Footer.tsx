@@ -18,7 +18,7 @@ export const Footer = () => (
         </div>
 
         {footerGroups.map((group) => (
-          <div key={group.title}>
+          <nav key={group.title} aria-label={group.title}>
             <p className="text-sm font-medium mb-4">{group.title}</p>
             <ul className="space-y-3">
               {group.links.map((link) => (
@@ -32,7 +32,7 @@ export const Footer = () => (
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         ))}
       </div>
 

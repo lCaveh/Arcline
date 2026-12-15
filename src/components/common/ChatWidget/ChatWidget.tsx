@@ -81,6 +81,15 @@ export const ChatWidget = () => {
     }, 300);
   }, []);
 
+  useEffect(() => {
+    if (phase !== "open") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase, close]);
+
   const handleOption = useCallback(
     (label: string, nextId: string) => {
       const nextNode = chatFlow[nextId];
@@ -111,6 +120,7 @@ export const ChatWidget = () => {
           strokeLinecap="round"
           strokeLinejoin="round"
           className="w-6 h-6"
+          aria-hidden="true"
         >
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
         </svg>
@@ -124,10 +134,14 @@ export const ChatWidget = () => {
         <div
           className="fixed inset-0 z-40 bg-black/20 backdrop-blur-[2px]"
           onClick={close}
+          aria-hidden="true"
         />
       )}
 
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Chat with Mira"
         className={`fixed z-50 bg-surface border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 ease-out ${
           phase === "expanding" || phase === "open"
             ? "bottom-6 right-6 w-[380px] h-[520px] opacity-100 scale-100"
@@ -149,6 +163,7 @@ export const ChatWidget = () => {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="w-4 h-4"
+                aria-hidden="true"
               >
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
               </svg>
@@ -169,6 +184,7 @@ export const ChatWidget = () => {
               viewBox="0 0 24 24"
               stroke="currentColor"
               strokeWidth={2}
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
@@ -179,7 +195,7 @@ export const ChatWidget = () => {
           </button>
         </div>
 
-        <div ref={scrollRef} className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto px-5 py-4 space-y-3" aria-live="polite" aria-relevant="additions">
           {messages.map((msg, i) => (
             <div
               key={i}
@@ -187,10 +203,10 @@ export const ChatWidget = () => {
               style={{ animationDuration: "0.3s" }}
             >
               {msg.type === "typing" ? (
-                <div className="bg-surface-alt rounded-2xl rounded-bl-md px-4 py-3 flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-muted animate-bounce [animation-delay:0ms]" />
-                  <span className="w-2 h-2 rounded-full bg-muted animate-bounce [animation-delay:150ms]" />
-                  <span className="w-2 h-2 rounded-full bg-muted animate-bounce [animation-delay:300ms]" />
+                <div className="bg-surface-alt rounded-2xl rounded-bl-md px-4 py-3 flex items-center gap-1" role="status" aria-label="Mira is typing">
+                  <span className="w-2 h-2 rounded-full bg-muted animate-bounce [animation-delay:0ms]" aria-hidden="true" />
+                  <span className="w-2 h-2 rounded-full bg-muted animate-bounce [animation-delay:150ms]" aria-hidden="true" />
+                  <span className="w-2 h-2 rounded-full bg-muted animate-bounce [animation-delay:300ms]" aria-hidden="true" />
                 </div>
               ) : (
                 <div

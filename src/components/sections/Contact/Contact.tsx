@@ -30,7 +30,7 @@ export const Contact = () => (
                   type={field.type}
                   placeholder={field.placeholder}
                   required
-                  className="w-full px-4 py-3 text-sm bg-surface border border-border rounded-lg transition-colors duration-200 focus:outline-none focus:border-accent placeholder:text-muted/50"
+                  className="w-full px-4 py-3 text-sm bg-surface border border-border rounded-lg transition-colors duration-200 focus:border-accent focus:outline-accent placeholder:text-muted/50"
                 />
               </div>
             ))}
@@ -44,7 +44,7 @@ export const Contact = () => (
               id="project-type"
               name="project-type"
               required
-              className="w-full px-4 py-3 text-sm bg-surface border border-border rounded-lg transition-colors duration-200 focus:outline-none focus:border-accent text-muted"
+              className="w-full px-4 py-3 text-sm bg-surface border border-border rounded-lg transition-colors duration-200 focus:border-accent focus:outline-accent text-muted"
             >
               <option value="">Select a type</option>
               {projectTypes.map((type) => (
@@ -64,7 +64,7 @@ export const Contact = () => (
               name="message"
               rows={4}
               placeholder="What are you looking to build?"
-              className="w-full px-4 py-3 text-sm bg-surface border border-border rounded-lg transition-colors duration-200 focus:outline-none focus:border-accent placeholder:text-muted/50 resize-none"
+              className="w-full px-4 py-3 text-sm bg-surface border border-border rounded-lg transition-colors duration-200 focus:border-accent focus:outline-accent placeholder:text-muted/50 resize-none"
             />
           </div>
 
