@@ -1,4 +1,5 @@
 import { Space_Grotesk, Inter } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Navbar } from "@/components/common/Navbar/Navbar";
 import { ThemeProvider } from "@/components/common/ThemeProvider/ThemeProvider";
 import { ChatWidget } from "@/components/common/ChatWidget/ChatWidget";
@@ -31,6 +32,7 @@ export const RootLayout = ({ children }: RootLayoutProps) => (
     <head>
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       <JsonLd />
+      <GoogleAnalytics gaId="G-LWXBY41966" />
     </head>
     <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
       <ThemeProvider>
