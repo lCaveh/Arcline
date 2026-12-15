@@ -85,7 +85,16 @@ export const Services = () => {
                 ref={(el) => {
                   if (el) cardRefs.current.set(cat.number, el);
                 }}
+                role="button"
+                tabIndex={0}
                 onClick={() => open(cat.number)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    open(cat.number);
+                  }
+                }}
+                aria-label={`View ${cat.title} details`}
                 className="group cursor-pointer p-6 rounded-2xl bg-surface border border-border transition-all duration-300 hover:border-accent hover:shadow-[0_4px_24px_rgba(242,101,34,0.08)] h-full"
               >
                 <div className="flex items-center gap-4">
@@ -111,6 +120,9 @@ export const Services = () => {
 
       {expanded !== null && expandedCat && startRect && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={expandedCat.title}
           className="fixed z-50 bg-surface border border-border"
           style={getStyle()}
         >
@@ -136,6 +148,7 @@ export const Services = () => {
                   viewBox="0 0 24 24"
                   stroke="currentColor"
                   strokeWidth={1.5}
+                  aria-hidden="true"
                 >
                   <path
                     strokeLinecap="round"

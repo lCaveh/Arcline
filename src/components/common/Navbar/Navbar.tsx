@@ -10,7 +10,7 @@ export const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
+    <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
       <div className="mx-auto max-w-6xl flex items-center justify-between px-6 py-4">
         <Link href="/" aria-label="Arcline Build home">
           <Logo className="h-10 w-auto" />
@@ -41,20 +41,22 @@ export const Navbar = () => {
             onClick={() => setMobileOpen(!mobileOpen)}
             className="flex flex-col gap-1.5 p-2"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
           >
             <span
-              className={`block w-5 h-px bg-foreground transition-all duration-200 ${
-                mobileOpen ? "rotate-45 translate-y-[3.5px]" : ""
+              className={`block w-5 h-0.5 rounded-full bg-foreground transition-all duration-200 origin-center ${
+                mobileOpen ? "rotate-45 translate-y-[7px]" : ""
               }`}
             />
             <span
-              className={`block w-5 h-px bg-foreground transition-opacity duration-200 ${
+              className={`block w-5 h-0.5 rounded-full bg-foreground transition-opacity duration-200 ${
                 mobileOpen ? "opacity-0" : ""
               }`}
             />
             <span
-              className={`block w-5 h-px bg-foreground transition-all duration-200 ${
-                mobileOpen ? "-rotate-45 -translate-y-[3.5px]" : ""
+              className={`block w-5 h-0.5 rounded-full bg-foreground transition-all duration-200 origin-center ${
+                mobileOpen ? "-rotate-45 -translate-y-[7px]" : ""
               }`}
             />
           </button>
@@ -62,7 +64,7 @@ export const Navbar = () => {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden animate-slide-down border-t border-border/50 bg-background/95 backdrop-blur-md">
+        <div id="mobile-nav" className="md:hidden animate-slide-down border-t border-border/50 bg-background/95 backdrop-blur-md">
           <div className="flex flex-col px-6 py-4 gap-4">
             {navLinks.map((link) => (
               <Link
