@@ -32,7 +32,7 @@ export const RootLayout = ({ children }: RootLayoutProps) => (
     <head>
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       <JsonLd />
-      <GoogleAnalytics gaId="G-LWXBY41966" />
+      <GoogleAnalytics gaId="G-PE7W8G3TWK" />
     </head>
     <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
       <ThemeProvider>
